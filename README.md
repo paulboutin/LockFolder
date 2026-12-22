@@ -12,6 +12,10 @@
 
 Lock Directory makes an editable, AES-256 encrypted disk image using macOS tools. Finder shows the original name and a gold padlock. Double-click to unlock, work on your files, then eject the drive to lock them again. You can still open the image after uninstalling the app.
 
+<p align="center">
+  <img src="Docs/LockDirectory.png" width="550" alt="Lock Directory password window for Travel Documents with Move original to Trash after verification checked">
+</p>
+
 ## Install on Mac
 
 **macOS 26 or later · Apple silicon and Intel · [Download LockFolder.dmg](https://github.com/paulboutin/LockFolder/releases/latest/download/LockFolder.dmg)**
