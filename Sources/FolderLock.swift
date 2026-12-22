@@ -217,6 +217,10 @@ enum FolderLock {
         try files.createDirectory(at: parent, withIntermediateDirectories: false, attributes: [.posixPermissions: 0o700])
         defer { rmdir(parent.path) }
         let point = parent.appendingPathComponent("volume")
+        // macOS 26 requires an existing mount point. Leave it unwritable when
+        // unmounted so an unexpected eject cannot redirect copies onto the host.
+        try files.createDirectory(at: point, withIntermediateDirectories: false, attributes: [.posixPermissions: 0o500])
+        defer { rmdir(point.path) }
         let flags = readOnly ? ["--readOnly"] : []
         try disk(["image", "attach", "--nobrowse", "--mountPoint", point.path] + flags + [image.path], password: password)
         canRemove = false
