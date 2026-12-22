@@ -1,0 +1,25 @@
+name: Bug report
+description: Report a problem with a disposable example
+body:
+  - type: markdown
+    attributes:
+      value: Please leave out passwords, private paths, personal files and encrypted images.
+  - type: input
+    id: versions
+    attributes:
+      label: macOS and Lock Directory versions
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Use a new folder with sample files. Include the Trash setting.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened and what did you expect?
+    validations:
+      required: true
