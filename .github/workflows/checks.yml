@@ -1,0 +1,38 @@
+name: Checks
+on:
+  pull_request:
+    branches: [development, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  policy:
+    name: Branch policy
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Only promote this repository's development branch to main
+        if: github.base_ref == 'main' && (github.head_ref != 'development' || github.event.pull_request.head.repo.full_name != github.repository)
+        run: |
+          echo "::error::Target development. Only a promotion from this repository's development branch can target main."
+          exit 1
+      - run: echo "Branch policy passed."
+
+  mac:
+    needs: policy
+    name: Mac build and tests
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: sw_vers && xcodebuild -version
+      - run: Tools/build.sh
+      - run: Tests/run.sh
